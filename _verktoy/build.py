@@ -231,7 +231,7 @@ def build_index():
       </article>
       <article class="offer reveal">
         <div class="num">03</div>
-        <div class="ph">{img('images/rett-sake-chamer.webp', 'Sake Chamer – nigiri og maki', 1000, 562)}</div>
+        <div class="ph">{img('images/foto-img_3032_min.webp', 'Sushirull på sort skiferfat', 1440, 960)}</div>
         <h3>Utforsk menyen</h3>
         <p>Maki, nigiri, sashimi, poke bowls, småretter og mye mer.</p>
         <a class="tlink" href="meny.html">Se menyen</a>
@@ -331,7 +331,7 @@ def build_index():
       <h2>Fra kjøkkenet på Wergeland</h2>
     </div>
     <div class="gallery reveal">
-      <figure class="g1">{img('images/foto-img_3032_min.webp', 'Sushirull på sort skiferfat', 1440, 960)}</figure>
+      <figure class="g1">{img('images/rett-sake-chamer.webp', 'Sake Chamer – nigiri og maki', 1000, 562)}</figure>
       <figure>{img('images/foto-img_3897_min.webp', 'Vegetar-maki med avokado og mango', 480, 480)}</figure>
       <figure>{img('images/rett-kylling-gyoza.webp', 'Kylling gyoza', 1000, 1000)}</figure>
       <figure>{img('images/rett-aka.webp', 'Aka – nigiri og maki', 1000, 800)}</figure>
