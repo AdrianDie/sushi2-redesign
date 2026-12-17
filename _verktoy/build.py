@@ -9,10 +9,16 @@ e = html.escape
 ORDER = 'https://order.ninito.no/en/group/sushi2/bergen'
 BOOK = 'https://booking.gastroplanner.no/sushi2/t'
 MAPS = 'https://maps.app.goo.gl/b6N7S3zr8RM7bj786'
+WOLT = 'https://wolt.com/nb/nor/bergen/restaurant/sushi2'  # verifisert: Eikeveien 2
+FOODORA = 'https://www.foodora.no/restaurant/hjq0/sushi2'  # verifisert: Eikeveien 2 (Googles «Bestill»-lenke)
 GMAPS = 'https://www.google.com/maps?cid=9077382725470069736&hl=no'  # verifisert: Sushi 2, Eikeveien 2
 RATING, N_REV = '4,6', 142  # Google, hentet 17.12.2026
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 STAR = '<svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z" fill="currentColor"/></svg>'
+
+def partners(prefix='Også på'):
+    return (f'<p class="partners">{prefix} <a href="{WOLT}" target="_blank" rel="noopener">Wolt</a>'
+            f' og <a href="{FOODORA}" target="_blank" rel="noopener">foodora</a></p>')
 
 def stars(n=5):
     return '<span class="stars" aria-hidden="true">' + STAR * n + '</span>'
@@ -24,7 +30,7 @@ ANMELDELSER = [
 ]
 
 FAQ = [
-    ('Leverer dere mat?', 'Ja. Bestill i nettbutikken vår for levering eller henting. Levering er gratis ved kjøp over 300 kr.'),
+    ('Leverer dere mat?', f'Ja. Bestill i nettbutikken vår for levering eller henting – der er levering gratis ved kjøp over 300 kr. Du finner oss også på <a href="{WOLT}" target="_blank" rel="noopener">Wolt</a> og <a href="{FOODORA}" target="_blank" rel="noopener">foodora</a>.'),
     ('Når har dere åpent?', 'Vi har åpent alle dager fra 15:00 til 21:00.'),
     ('Kan jeg reservere bord?', f'Ja, du kan reservere bord på nett. <a href="{BOOK}" target="_blank" rel="noopener">Reserver bord her</a>.'),
     ('Hva med allergier?', 'Allergenene står ved hver rett i <a href="meny.html">menyen</a>, og rettene kan tilpasses etter behov. Si ifra når du bestiller.'),
@@ -100,6 +106,7 @@ def header(active):
     <a class="btn btn--outline" href="{BOOK}" target="_blank" rel="noopener">Reserver bord</a>
   </div>
   <p class="drawer-meta">Alle dager 15:00 – 21:00<br>Eikeveien 2, 5063 Bergen<br><a href="tel:55295555">55 29 55 55</a></p>
+  {partners('Bestill også via')}
 </div>
 '''
 
@@ -118,6 +125,7 @@ def footer():
       <a href="{FB}" target="_blank" rel="noopener" aria-label="Sushi2 på Facebook">{ICON['fb']}</a>
     </div>
     <p class="foot-contact"><a href="{MAPS}" target="_blank" rel="noopener">Eikeveien 2, 5063 Bergen</a><span class="dot">•</span><a href="tel:55295555">55 29 55 55</a><span class="dot">•</span><a href="mailto:post@sushi2.no">post@sushi2.no</a></p>
+    {partners('Bestill også via')}
     <p class="fine">© Sushi2</p>
   </div>
 </footer>
@@ -186,6 +194,7 @@ def build_index():
         <a class="btn btn--lg btn--ghost" href="{BOOK}" target="_blank" rel="noopener">Reserver bord</a>
       </div>
       <a class="hero-rating" href="{GMAPS}" target="_blank" rel="noopener">{stars()}<span><b>{RATING} av 5</b> på Google · {N_REV} anmeldelser</span></a>
+      {partners('Bestill også via')}
       <dl class="hero-meta">
         <div><dt>Åpningstid</dt><dd>Alle dager, 15:00 – 21:00</dd></div>
         <div><dt>Levering</dt><dd>Gratis ved kjøp over 300 kr i nettbutikken</dd></div>
@@ -210,7 +219,7 @@ def build_index():
         <div class="num">01</div>
         <div class="ph"><video src="images/levering.mp4" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video></div>
         <h4>Bestill på nett</h4>
-        <p>Hent selv eller få maten levert – gratis levering ved kjøp over 300 kr.</p>
+        <p>Hent selv eller få maten levert – gratis levering ved kjøp over 300 kr i nettbutikken. Også på <a class="inline" href="{WOLT}" target="_blank" rel="noopener">Wolt</a> og <a class="inline" href="{FOODORA}" target="_blank" rel="noopener">foodora</a>.</p>
         <a class="tlink" href="{ORDER}" target="_blank" rel="noopener">Til nettbutikken</a>
       </article>
       <article class="offer reveal">
@@ -356,7 +365,7 @@ def build_index():
       <div class="visit-row"><h3>{ICON['pin']}Adresse</h3><div class="data">Eikeveien 2<br>5063 Bergen<p class="note">45 sek. fra Wergeland-stoppet – buss og Bybanen · <a href="{MAPS}" target="_blank" rel="noopener">Google Maps</a></p></div></div>
       <div class="visit-row"><h3>{ICON['clock']}Åpningstid</h3><div class="data">Alle dager, 15:00 – 21:00</div></div>
       <div class="visit-row"><h3>{ICON['phone']}Kontakt</h3><div class="data"><a href="tel:55295555">55 29 55 55</a><br><a href="mailto:post@sushi2.no">post@sushi2.no</a></div></div>
-      <div class="visit-row"><h3>{ICON['bag']}Bestilling</h3><div class="data">Bestill takeaway eller levering i nettbutikken, eller reserver bord på nett.<p class="note">Gratis levering ved kjøp over 300 kr i Sushi2-nettbutikken.</p></div></div>
+      <div class="visit-row"><h3>{ICON['bag']}Bestilling</h3><div class="data">Bestill takeaway eller levering i <a href="{ORDER}" target="_blank" rel="noopener">nettbutikken</a>, eller via <a href="{WOLT}" target="_blank" rel="noopener">Wolt</a> og <a href="{FOODORA}" target="_blank" rel="noopener">foodora</a>. Bord reserverer du <a href="{BOOK}" target="_blank" rel="noopener">på nett</a>.<p class="note">Gratis levering ved kjøp over 300 kr i Sushi2-nettbutikken.</p></div></div>
     </div>
     <div class="actions visit-cta">
       <a class="btn" href="{ORDER}" target="_blank" rel="noopener">Bestill på nett</a>
@@ -409,6 +418,7 @@ def build_meny():
     {label(1, 'Meny')}
     <h1>Utforsk menyen</h1>
     <p class="lead">Alle retter kan bestilles i nettbutikken for henting eller levering. Allergener kan tilpasses etter behov – si ifra når du bestiller.</p>
+    {partners('Du finner oss også på')}
     <div class="actions" style="margin-top:36px">
       <a class="btn" href="{ORDER}" target="_blank" rel="noopener">Bestill på nett</a>
       <a class="tlink" href="{BOOK}" target="_blank" rel="noopener">Reserver bord</a>
