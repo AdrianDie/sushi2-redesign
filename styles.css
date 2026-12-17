@@ -259,6 +259,10 @@ section{padding:var(--sec) 0}
 .faq details p{padding:0 48px 28px 0;color:var(--text);max-width:720px}
 .faq details a{color:var(--accent);border-bottom:1px solid currentColor}
 
+.fine .dot{margin:0 12px;color:var(--border-strong)}
+.fine a{border-bottom:1px solid var(--border-strong);transition:color .2s,border-color .2s}
+.fine a:hover{color:var(--accent);border-color:var(--accent)}
+
 /* Wolt / foodora */
 .partners{font-size:15px;color:var(--muted);margin-top:12px}
 .partners a,a.inline{color:var(--ink);border-bottom:1px solid var(--border-strong);transition:color .2s,border-color .2s}

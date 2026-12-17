@@ -126,7 +126,7 @@ def footer():
     </div>
     <p class="foot-contact"><a href="{MAPS}" target="_blank" rel="noopener">Eikeveien 2, 5063 Bergen</a><span class="dot">•</span><a href="tel:55295555">55 29 55 55</a><span class="dot">•</span><a href="mailto:post@sushi2.no">post@sushi2.no</a></p>
     {partners('Bestill også via')}
-    <p class="fine">© Sushi2</p>
+    <p class="fine">© Sushi2<span class="dot">•</span>Nettside levert av <a href="https://etdconsulting.no/" target="_blank" rel="noopener">ETD Consulting</a></p>
   </div>
 </footer>
 <script src="main.js" defer></script>
