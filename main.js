@@ -48,3 +48,40 @@ if (catLinks.length) {
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('.menu-cat').forEach(s => cio.observe(s));
 }
+
+// Karusell: progresjonsstreker + piler
+document.querySelectorAll('.rail').forEach(rail => {
+  const foot = rail.nextElementSibling;
+  if (!foot) return;
+  const dotsBox = foot.querySelector('.rail-dots');
+  const prev = foot.querySelector('.rail-prev'), next = foot.querySelector('.rail-next');
+  if (!dotsBox || !prev || !next) return;
+  const items = [...rail.children];
+  const step = () => items[1] ? items[1].offsetLeft - items[0].offsetLeft : rail.clientWidth;
+  let dots = [];
+  function pages() { return Math.max(1, Math.ceil((rail.scrollWidth - rail.clientWidth) / step() - 0.05) + 1); }
+  function build() {
+    const n = pages();
+    if (dots.length === n) return;
+    dotsBox.innerHTML = '';
+    dots = Array.from({ length: n }, (_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', 'Gå til rett ' + (i + 1));
+      b.addEventListener('click', () => rail.scrollTo({ left: i * step(), behavior: 'smooth' }));
+      dotsBox.appendChild(b); return b;
+    });
+  }
+  function update() {
+    build();
+    const max = rail.scrollWidth - rail.clientWidth;
+    const i = max <= 0 ? 0 : rail.scrollLeft >= max - 2 ? dots.length - 1 : Math.round(rail.scrollLeft / step());
+    dots.forEach((d, k) => d.classList.toggle('on', k === Math.min(i, dots.length - 1)));
+    prev.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= max - 2;
+  }
+  prev.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+  rail.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', update);
+  update();
+});

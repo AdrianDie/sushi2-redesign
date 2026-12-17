@@ -9,6 +9,28 @@ e = html.escape
 ORDER = 'https://order.ninito.no/en/group/sushi2/bergen'
 BOOK = 'https://booking.gastroplanner.no/sushi2/t'
 MAPS = 'https://maps.app.goo.gl/b6N7S3zr8RM7bj786'
+GMAPS = 'https://www.google.com/maps?cid=9077382725470069736&hl=no'  # verifisert: Sushi 2, Eikeveien 2
+RATING, N_REV = '4,6', 142  # Google, hentet 17.12.2026
+ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+STAR = '<svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z" fill="currentColor"/></svg>'
+
+def stars(n=5):
+    return '<span class="stars" aria-hidden="true">' + STAR * n + '</span>'
+
+ANMELDELSER = [
+    ('Even B.', 'Bergens BESTE sushi? Uten tvil en opplevelse alle burde få med seg.'),
+    ('G.', 'Fantastisk service og nydelig sushi! […] Sushi2 anbefales på det varmeste!'),
+    ('Martin K.', 'Svært høyt nivå! Ikke billig men verdt det.'),
+]
+
+FAQ = [
+    ('Leverer dere mat?', 'Ja. Bestill i nettbutikken vår for levering eller henting. Levering er gratis ved kjøp over 300 kr.'),
+    ('Når har dere åpent?', 'Vi har åpent alle dager fra 15:00 til 21:00.'),
+    ('Kan jeg reservere bord?', f'Ja, du kan reservere bord på nett. <a href="{BOOK}" target="_blank" rel="noopener">Reserver bord her</a>.'),
+    ('Hva med allergier?', 'Allergenene står ved hver rett i <a href="meny.html">menyen</a>, og rettene kan tilpasses etter behov. Si ifra når du bestiller.'),
+    ('Har dere vegetarretter?', 'Ja. Menyen har en egen vegetar-kategori, i tillegg til blant annet vegetar poke bowl og veg temaki.'),
+    ('Hvor ligger dere?', f'I Eikeveien 2 på Wergeland, 45 sekunder fra Wergeland-stoppet med buss og Bybanen. <a href="{MAPS}" target="_blank" rel="noopener">Åpne i Google Maps</a>.'),
+]
 IG = 'https://www.instagram.com/sushi2.no/'
 FB = 'https://www.facebook.com/sushi2.no'
 KATEGORIER = ['Deals', 'Deluxe maki', 'Classic Makis', 'Tempura', 'Hoso maki', 'Futo maki', 'Vegetar',
@@ -133,6 +155,14 @@ def build_index():
     if len(utvalgt) < 8:
         utvalgt += [d for d in MENY if d['bilde'] and d not in utvalgt and d['Type'] != 'Drikke'][:8 - len(utvalgt)]
     n_kat = len({d['Type'] for d in MENY})
+    rev_cards = ''.join(f'''
+      <figure class="rev reveal">
+        <span class="q" aria-hidden="true">“</span>{stars()}
+        <blockquote>«{e(t)}»</blockquote>
+        <i></i><figcaption>{e(n)}<span>Google-anmeldelse</span></figcaption>
+      </figure>''' for n, t in ANMELDELSER)
+    faq_html = ''.join(f'''
+      <details><summary>{e(q)}<span class="pm" aria-hidden="true"></span></summary><p>{a}</p></details>''' for q, a in FAQ)
     rail = ''.join(f'''
       <a class="dish" href="meny.html#{slug(d['Type'])}">
         <div class="ph">{img(d['bilde'], d['name'], d['w'], d['h'])}</div>
@@ -151,10 +181,11 @@ def build_index():
       <p class="hero-kicker"><b></b>Wergeland, Bergen</p>
       <h1>Moderne sushi&#8209;restaurant på Wergeland</h1>
       <p class="lead">Ferske råvarer og lidenskapelig håndverk – med både nye og tradisjonelle smaker. Spis hos oss, hent selv eller få maten levert.</p>
-      <div class="actions">
-        <a class="btn" href="{ORDER}" target="_blank" rel="noopener">Bestill på nett</a>
-        <a class="tlink" href="{BOOK}" target="_blank" rel="noopener">Reserver bord</a>
+      <div class="actions hero-actions">
+        <a class="btn btn--lg" href="{ORDER}" target="_blank" rel="noopener">Bestill på nett {ARROW}</a>
+        <a class="btn btn--lg btn--ghost" href="{BOOK}" target="_blank" rel="noopener">Reserver bord</a>
       </div>
+      <a class="hero-rating" href="{GMAPS}" target="_blank" rel="noopener">{stars()}<span><b>{RATING} av 5</b> på Google · {N_REV} anmeldelser</span></a>
       <dl class="hero-meta">
         <div><dt>Åpningstid</dt><dd>Alle dager, 15:00 – 21:00</dd></div>
         <div><dt>Levering</dt><dd>Gratis ved kjøp over 300 kr i nettbutikken</dd></div>
@@ -163,6 +194,14 @@ def build_index():
     <div class="hero-img">{img('images/foto-img_2998.webp', 'Kokk skjærer en sushirull hos Sushi2', 1440, 1800, lazy=False)}</div>
   </div>
 </section>
+
+<div class="trust" aria-label="Fordeler">
+  <div class="wrap">
+    <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Gratis levering</b>Ved kjøp over 300 kr i nettbutikken</span></p>
+    <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Åpent alle dager</b>15:00 – 21:00</span></p>
+    <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>45 sek. fra Bybanen</b>Wergeland-stoppet, buss og bybane</span></p>
+  </div>
+</div>
 
 <section class="band-white" aria-label="Slik nyter du Sushi2">
   <div class="wrap">
@@ -233,7 +272,13 @@ def build_index():
     <div class="rail" tabindex="0" aria-label="Utvalgte retter">{rail}
     </div>
     <div class="rail-foot">
-      <span class="rail-hint">Dra eller sveip for flere</span>
+      <div class="rail-nav">
+        <div class="rail-dots" aria-hidden="true"></div>
+        <div class="rail-arrows">
+          <button class="rail-btn rail-prev" type="button" aria-label="Forrige retter">{ARROW}</button>
+          <button class="rail-btn rail-next" type="button" aria-label="Neste retter">{ARROW}</button>
+        </div>
+      </div>
       <a class="btn" href="meny.html">Se hele menyen</a>
     </div>
   </div>
@@ -255,10 +300,25 @@ def build_index():
   </div>
 </section>
 
-<section class="band-white" id="galleri">
+<section class="band-white" id="anmeldelser">
+  <div class="wrap">
+    <div class="rev-head head-block reveal">
+      <div>
+        {label(5, 'Anmeldelser')}
+        <h2>Hva gjestene sier</h2>
+        <a class="rev-score" href="{GMAPS}" target="_blank" rel="noopener"><b>{RATING}</b>{stars()}<span>{N_REV} anmeldelser på Google</span></a>
+      </div>
+      <a class="btn btn--outline" href="{GMAPS}" target="_blank" rel="noopener">Se alle på Google</a>
+    </div>
+    <div class="reviews">{rev_cards}
+    </div>
+  </div>
+</section>
+
+<section id="galleri">
   <div class="wrap">
     <div class="head-block reveal">
-      {label(5, 'Galleri')}
+      {label(6, 'Galleri')}
       <h2>Fra kjøkkenet på Wergeland</h2>
     </div>
     <div class="gallery reveal">
@@ -271,10 +331,21 @@ def build_index():
   </div>
 </section>
 
+<section class="band-white" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="head-block center reveal">
+      {label(7, 'Spørsmål og svar')}
+      <h2>Lurer du på noe?</h2>
+    </div>
+    <div class="faq reveal">{faq_html}
+    </div>
+  </div>
+</section>
+
 <section id="besok">
   <div class="wrap">
     <div class="head-block center reveal">
-      {label(6, 'Besøk oss')}
+      {label(8, 'Besøk oss')}
       <h2>Planlegg besøket</h2>
     </div>
     <div class="visit-table reveal">
