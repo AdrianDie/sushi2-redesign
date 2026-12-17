@@ -231,7 +231,7 @@ def build_index():
       </article>
       <article class="offer reveal">
         <div class="num">03</div>
-        <div class="ph">{img('images/foto-img_3019_min.webp', 'Flambert sushi', 960, 960)}</div>
+        <div class="ph">{img('images/rett-sake-chamer.webp', 'Sake Chamer – nigiri og maki', 1000, 562)}</div>
         <h3>Utforsk menyen</h3>
         <p>Maki, nigiri, sashimi, poke bowls, småretter og mye mer.</p>
         <a class="tlink" href="meny.html">Se menyen</a>
@@ -258,7 +258,7 @@ def build_index():
       </div>
     </div>
     <div class="collage reveal">
-      <div class="big">{img('images/foto-img_2998.webp', 'Kokk skjærer en sushirull hos Sushi2', 1440, 1800)}</div>
+      <div class="big">{img('images/foto-img_3019_min.webp', 'Flambert sushi', 960, 960)}</div>
       <div class="sm sm1">{img('images/foto-img_5550.webp', 'Sushi med laks og tunfisk', 540, 540)}</div>
       <div class="sm sm2">{img('images/foto-img_5551.webp', 'Tempura-sushi', 540, 540)}</div>
     </div>
