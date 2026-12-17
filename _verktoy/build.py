@@ -331,12 +331,12 @@ def build_index():
       <h2>Fra kjøkkenet på Wergeland</h2>
     </div>
     <div class="gallery reveal">
-      <figure class="g1">{img('images/rett-sake-chamer.webp', 'Sake Chamer – nigiri og maki', 1000, 562)}</figure>
+      <figure class="g1">{img('images/foto-img_3777_min.webp', 'Rad med friterte sushiruller', 1440, 960)}</figure>
       <figure>{img('images/foto-img_3897_min.webp', 'Vegetar-maki med avokado og mango', 480, 480)}</figure>
       <figure>{img('images/rett-kylling-gyoza.webp', 'Kylling gyoza', 1000, 1000)}</figure>
       <figure>{img('images/rett-aka.webp', 'Aka – nigiri og maki', 1000, 800)}</figure>
       <figure>{img('images/rett-chili-cheese-nuggets.webp', 'Chili cheese nuggets', 1000, 1000)}</figure>
-      <figure>{img('images/foto-img_3777_min.webp', 'Rad med flambert sushi', 1440, 960)}</figure>
+      <figure>{img('images/rett-sake-chamer.webp', 'Sake Chamer – nigiri og maki', 1000, 562)}</figure>
       <figure>{img('images/rett-bergens-favoritter.webp', 'Bergens favoritter – sushikombo', 1000, 667)}</figure>
       <figure>{img('images/rett-tempura-box.webp', 'Tempura box', 1000, 801)}</figure>
       <figure>{img('images/rett-tropical-crunch.webp', 'Tropical Crunch', 1000, 667)}</figure>
