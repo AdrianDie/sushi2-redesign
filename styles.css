@@ -83,7 +83,7 @@ section{padding:var(--sec) 0}
 .offer .ph{aspect-ratio:4/3;overflow:hidden;margin-bottom:24px;background:#111215}
 .offer .ph img,.offer .ph video{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .offer:hover .ph img{transform:scale(1.03)}
-.offer h4{margin-bottom:8px}
+.offer h3{font-size:24px;letter-spacing:.035em;margin-bottom:8px}
 .offer p{font-size:16px;color:var(--muted);margin-bottom:18px}
 
 /* Om oss */
@@ -115,7 +115,7 @@ section{padding:var(--sec) 0}
 .dish .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;-webkit-user-drag:none}
 .dish:hover .ph img{transform:scale(1.03)}
 .dish .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
-.dish h4{font-size:22px;letter-spacing:.02em}
+.dish h3{font-size:22px;line-height:1.3;letter-spacing:.02em}
 .dish .price{white-space:nowrap;color:var(--accent);font-size:16px}
 .dish .cat{font-size:14px;text-transform:uppercase;letter-spacing:.0625em;color:var(--muted);margin-top:6px}
 .rail-foot{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:24px;flex-wrap:wrap}

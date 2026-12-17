@@ -174,7 +174,7 @@ def build_index():
     rail = ''.join(f'''
       <a class="dish" href="meny.html#{slug(d['Type'])}">
         <div class="ph">{img(d['bilde'], d['name'], d['w'], d['h'])}</div>
-        <div class="row"><h4>{e(d['name'])}</h4><span class="price">{kr(d['Pris'])}</span></div>
+        <div class="row"><h3>{e(d['name'])}</h3><span class="price">{kr(d['Pris'])}</span></div>
         <div class="cat">{e(d['Type'])}{' · ' + d['Antall biter'] + ' biter' if d.get('Antall biter') else ''}</div>
       </a>''' for d in utvalgt)
 
@@ -218,21 +218,21 @@ def build_index():
       <article class="offer reveal">
         <div class="num">01</div>
         <div class="ph"><video src="images/levering.mp4" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video></div>
-        <h4>Bestill på nett</h4>
+        <h3>Bestill på nett</h3>
         <p>Hent selv eller få maten levert – gratis levering ved kjøp over 300 kr i nettbutikken. Også på <a class="inline" href="{WOLT}" target="_blank" rel="noopener">Wolt</a> og <a class="inline" href="{FOODORA}" target="_blank" rel="noopener">foodora</a>.</p>
         <a class="tlink" href="{ORDER}" target="_blank" rel="noopener">Til nettbutikken</a>
       </article>
       <article class="offer reveal">
         <div class="num">02</div>
         <div class="ph">{img('images/foto-img_e0193.webp', 'Gjest spiser sushi i restauranten', 1440, 1800)}</div>
-        <h4>Spis hos oss</h4>
+        <h3>Spis hos oss</h3>
         <p>Nyt maten i restauranten vår, 45 sekunder fra Wergeland-stoppet.</p>
         <a class="tlink" href="{BOOK}" target="_blank" rel="noopener">Reserver bord</a>
       </article>
       <article class="offer reveal">
         <div class="num">03</div>
         <div class="ph">{img('images/foto-img_3019_min.webp', 'Flambert sushi', 960, 960)}</div>
-        <h4>Utforsk menyen</h4>
+        <h3>Utforsk menyen</h3>
         <p>Maki, nigiri, sashimi, poke bowls, småretter og mye mer.</p>
         <a class="tlink" href="meny.html">Se menyen</a>
       </article>
@@ -282,7 +282,7 @@ def build_index():
     </div>
     <div class="rail-foot">
       <div class="rail-nav">
-        <div class="rail-dots" aria-hidden="true"></div>
+        <div class="rail-dots" role="group" aria-label="Velg retter"></div>
         <div class="rail-arrows">
           <button class="rail-btn rail-prev" type="button" aria-label="Forrige retter">{ARROW}</button>
           <button class="rail-btn rail-next" type="button" aria-label="Neste retter">{ARROW}</button>
