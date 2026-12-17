@@ -61,7 +61,7 @@ def head(title, desc, extra=''):
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="images/foto-img_2998.webp">
+<meta property="og:image" content="images/foto-img_3398.webp">
 <meta property="og:locale" content="nb_NO">
 <link rel="icon" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/webclip.png">
@@ -135,7 +135,7 @@ def img(src, alt, w=None, h=None, lazy=True):
 
 JSONLD = {
   "@context": "https://schema.org", "@type": "Restaurant", "name": "Sushi2",
-  "image": "images/foto-img_2998.webp", "servesCuisine": "Sushi",
+  "image": "images/foto-img_3398.webp", "servesCuisine": "Sushi",
   "telephone": "+47 55 29 55 55", "email": "post@sushi2.no",
   "address": {"@type": "PostalAddress", "streetAddress": "Eikeveien 2", "postalCode": "5063",
               "addressLocality": "Bergen", "addressCountry": "NO"},
@@ -191,7 +191,7 @@ def build_index():
         <div><dt>Levering</dt><dd>Gratis ved kjøp over 300 kr i nettbutikken</dd></div>
       </dl>
     </div>
-    <div class="hero-img">{img('images/foto-img_2998.webp', 'Kokk skjærer en sushirull hos Sushi2', 1440, 1800, lazy=False)}</div>
+    <div class="hero-img">{img('images/foto-img_3398.webp', 'Laksetoppet sushirull med vårløk og chilimayo', 1440, 1440, lazy=False)}</div>
   </div>
 </section>
 
@@ -249,7 +249,7 @@ def build_index():
       </div>
     </div>
     <div class="collage reveal">
-      <div class="big">{img('images/foto-img_3398.webp', 'Laksetoppet sushirull med vårløk', 1440, 1440)}</div>
+      <div class="big">{img('images/foto-img_2998.webp', 'Kokk skjærer en sushirull hos Sushi2', 1440, 1800)}</div>
       <div class="sm sm1">{img('images/foto-img_5550.webp', 'Sushi med laks og tunfisk', 540, 540)}</div>
       <div class="sm sm2">{img('images/foto-img_5551.webp', 'Tempura-sushi', 540, 540)}</div>
     </div>
@@ -324,9 +324,13 @@ def build_index():
     <div class="gallery reveal">
       <figure class="g1">{img('images/foto-img_3032_min.webp', 'Sushirull på sort skiferfat', 1440, 960)}</figure>
       <figure>{img('images/foto-img_3897_min.webp', 'Vegetar-maki med avokado og mango', 480, 480)}</figure>
+      <figure>{img('images/rett-kylling-gyoza.webp', 'Kylling gyoza', 1000, 1000)}</figure>
+      <figure>{img('images/rett-aka.webp', 'Aka – nigiri og maki', 1000, 800)}</figure>
+      <figure>{img('images/rett-chili-cheese-nuggets.webp', 'Chili cheese nuggets', 1000, 1000)}</figure>
       <figure>{img('images/foto-img_3777_min.webp', 'Rad med flambert sushi', 1440, 960)}</figure>
-      <figure>{img(by['aka']['bilde'] if by.get('aka', {}).get('bilde') else 'images/foto-img_3398.webp', 'Sushi fra menyen')}</figure>
-      <figure>{img('images/foto-bybanen_2.webp', 'Bybanen ved Wergeland-stoppet', 1080, 1080)}</figure>
+      <figure>{img('images/rett-bergens-favoritter.webp', 'Bergens favoritter – sushikombo', 1000, 667)}</figure>
+      <figure>{img('images/rett-tempura-box.webp', 'Tempura box', 1000, 801)}</figure>
+      <figure>{img('images/rett-tropical-crunch.webp', 'Tropical Crunch', 1000, 667)}</figure>
     </div>
   </div>
 </section>
@@ -366,6 +370,8 @@ def build_index():
     (ROOT / 'index.html').write_text(out, encoding='utf-8')
 
 # ---------- Menyside ----------
+DATERTE_BILDER = {'sake-chamer-deal', 'tempura-deal'}  # bildene har påtrykt «13.–16. oktober»
+
 def build_meny():
     groups = {k: [d for d in MENY if d['Type'] == k] for k in KATEGORIER}
     extra = [k for k in {d['Type'] for d in MENY} if k not in KATEGORIER]
@@ -374,6 +380,8 @@ def build_meny():
     groups = {k: v for k, v in groups.items() if v}
 
     def item(d):
+        if d['slug'] in DATERTE_BILDER:
+            d = {**d, 'bilde': None}
         ph = f'<div class="ph">{img(d["bilde"], d["name"], d["w"], d["h"])}</div>' if d['bilde'] else ''
         pcs = f'<div class="pcs">{d["Antall biter"]} biter</div>' if d.get('Antall biter') and d['Antall biter'] not in ('0', '') else ''
         txt = d['desc'] or d['long']
@@ -407,6 +415,7 @@ def build_meny():
     </div>
   </div>
 </section>
+<div class="page-band">{img('images/foto-img_3777_min.webp', 'Rad med flambert sushi hos Sushi2', 1440, 960, lazy=False)}</div>
 <nav class="cat-nav" aria-label="Kategorier"><div class="wrap">{nav}</div></nav>
 {secs}<p class="menu-note wrap">Alle priser i norske kroner. Gratis levering ved kjøp over 300 kr i Sushi2-nettbutikken.</p>
 </main>
